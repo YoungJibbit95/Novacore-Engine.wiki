@@ -1,5 +1,9 @@
 # Runtime · ECS
 
+## Spawning and ownership
+
+[The entity update](https://github.com/YoungJibbit95/Novacore-Engine/pull/190) groups creation and component setup into a transaction. Publish a reference only after success. Keep the world identity with that reference and reject stale handles after destruction. Use typed change queries when a consumer only needs updated components. Test the rollback path as well as a successful spawn.
+
 <p align="center"><img src="https://raw.githubusercontent.com/YoungJibbit95/Novacore-Engine/main/docs/branding/documentation.svg" alt="NovaCore technical reference" width="1040"></p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/YoungJibbit95/Novacore-Engine/main/docs/branding/diagrams/runtime-and-ecs.svg" alt="Simulation and presentation: Input → Fixed step → Entity state → Frame" width="1040"></p>
@@ -60,7 +64,7 @@ This illustrates the public API, not a standalone compiled sample in this docume
 
 Keep behavior in systems, state in components and public APIs dependency-light. Don't retain component pointers through removal or destruction, don't rely on unordered container iteration for simulation ordering, and don't treat network IDs, authored IDs and ECS handles as interchangeable.
 
-**Source:** [World.cpp](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/engine/src/ecs/World.cpp) · [ECS design notes](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/docs/03_ECS_ENTITIES.md) · [smoke tests](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/tests/novacore_smoke_tests.cpp).
+**Source:** [World.cpp](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/engine/src/ecs/world/World.cpp) · [ECS design notes](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/docs/03_ECS_ENTITIES.md) · [smoke tests](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/tests/novacore_smoke_tests.cpp).
 
 ---
 

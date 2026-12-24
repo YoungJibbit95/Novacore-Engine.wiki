@@ -6,6 +6,12 @@
 
 ---
 
+## From world editing to a running frame
+
+[Inspect a mesh](https://github.com/YoungJibbit95/Novacore-Engine/wiki/World-Editor) → [compare lighting](https://github.com/YoungJibbit95/Novacore-Engine/wiki/Rendering) → [measure frame time](https://github.com/YoungJibbit95/Novacore-Engine/wiki/Validation)
+
+[Runtime and ECS](https://github.com/YoungJibbit95/Novacore-Engine/wiki/Runtime-and-ECS) covers transactional spawning. [Animation and assets](https://github.com/YoungJibbit95/Novacore-Engine/wiki/Animation-and-Assets) explains the separate operator and weapon rigs. The [December change log](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/docs/PROJECT_STATUS.md) links each change to its implementation.
+
 ## Start here
 
 | Learn | Build |

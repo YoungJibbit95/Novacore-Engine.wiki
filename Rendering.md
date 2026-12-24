@@ -1,5 +1,13 @@
 # Rendering · Vulkan
 
+## Reproduce the pavilion comparison
+
+Hold the camera and exposure constant. Compare low sun against overcast light before changing surface coverage. Watch the specular response of paving, the shadow under the pavilion and distant contrast. Wetness and snow coverage describe receiver materials. They do not prove that a precipitation particle system is active.
+
+[Dusk](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/docs/screenshots/pavilion-dusk.webp) · [Snow](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/docs/screenshots/pavilion-snow.webp) · [Solar time and cloud transport](https://github.com/YoungJibbit95/Novacore-Engine/pull/191)
+
+For a cost comparison, lock the route, resolution, AA and texture budget. Record wall time, CPU recording time, GPU world and shadow passes, resident images and rejected draws. Change one override at a time and restore the scene before the next test.
+
 <p align="center"><img src="https://raw.githubusercontent.com/YoungJibbit95/Novacore-Engine/main/docs/branding/documentation.svg" alt="NovaCore technical reference" width="1040"></p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/YoungJibbit95/Novacore-Engine/main/docs/branding/diagrams/rendering.svg" alt="Rendering data flow: CPU assets → Resources → Frame data → Present" width="1040"></p>
@@ -32,7 +40,7 @@ flowchart LR
 | Public renderer | [Renderer.hpp](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/engine/include/novacore/render/Renderer.hpp) — frame data, mesh handles, camera, sky, lighting, backend stats |
 | Mesh data | [Mesh.hpp](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/engine/include/novacore/render/Mesh.hpp) |
 | Vulkan backend | [Private render implementation](https://github.com/YoungJibbit95/Novacore-Engine/tree/main/engine/src/render) — device/swapchain, frame submission, uploads and lifecycle |
-| Materials and shadows | [VulkanMaterialTextures.cpp](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/engine/src/render/VulkanMaterialTextures.cpp) · [VulkanDirectionalShadowMap.cpp](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/engine/src/render/VulkanDirectionalShadowMap.cpp) |
+| Materials and shadows | [VulkanMaterialTextures.cpp](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/engine/src/render/vulkan/materials/VulkanMaterialTextures.cpp) · [VulkanDirectionalShadowMap.cpp](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/engine/src/render/vulkan/passes/shadows/VulkanDirectionalShadowMap.cpp) |
 | UI | [UiDrawData.hpp](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/engine/include/novacore/render/UiDrawData.hpp) · [UI geometry adapter contract](https://github.com/YoungJibbit95/Novacore-Engine/blob/main/docs/ui/UI_GEOMETRY_ADAPTER.md) |
 | Shaders | [GLSL shader sources](https://github.com/YoungJibbit95/Novacore-Engine/tree/main/shaders) |
 
